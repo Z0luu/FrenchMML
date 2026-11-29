@@ -1,0 +1,23 @@
+.leaderboard-scroll { 
+	margin: 0 auto;
+	max-width: 800px;
+	overflow-x: auto;
+}
+.leaderboard-table {
+	border-collapse: collapse; 
+	margin: 0 auto;
+	min-width: 760px;
+	width: 100%;
+}
+.leaderboard-table th, .leaderboard-table td {
+	border-bottom: 1px solid #555;
+	padding: 0.65rem;
+}
+.leaderboard-table th {
+	text-align: left;
+}
+
+.leaderboard-table .numeric {
+	text-align: right;
+	font-size: 14px;
+}
