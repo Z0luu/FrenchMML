@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/ConnectDataBase.php';
+
 $modeId = filter_var(
 	$_GET['id'] ?? null,
 	FILTER_VALIDATE_INT,
@@ -13,22 +15,8 @@ $loadFailed = false;
 if ($modeId === false || $modeId === null) {
 	http_response_code(400);
 } else {
-	$host = getenv('DB_HOST') ?: 'localhost';
-	$database = getenv('DB_NAME') ?: 'fmml';
-	$username = getenv('DB_USER') ?: 'root';
-	$password = getenv('DB_PASSWORD') ?: '';
-
 	try {
-		$pdo = new PDO(
-			"mysql:host={$host};dbname={$database};charset=utf8mb4",
-			$username,
-			$password,
-			[
-				PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-				PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-				PDO::ATTR_EMULATE_PREPARES => false,
-			]
-		);
+		$pdo = getDatabaseConnection();
 
 		$modeQuery = $pdo->prepare(
 			'SELECT m.id, m.name, g.name AS game_name
